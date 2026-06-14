@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekod Kehadiran Pengawas SMK KAPIT</title>
+    <style>
+        /* --- CSS VANILLA: TEMA PENGAWAS (BIRU TUA & EMAS) --- */
+        :root {
+            --primary-color: #0B2545; /* Biru Tua Korporat */
+            --secondary-color: #EEB902; /* Emas / Kuning Diraja */
+            --background-light: #F4F6F9;
+            --text-dark: #134074;
+            --text-light: #FFFFFF;
+            --success-color: #2D6A4F;
+            --danger-color: #BA181B;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #134074 100%);
+            color: var(--text-light);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        /* Container Utama */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        /* Copywriting / Seksyen Pengenalan */
+        .intro-card {
+            background: var(--text-light);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+        }
+        .intro-card h2 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        /* Borang Tambah Pengawas */
+        .form-section {
+            background: var(--text-light);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .form-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group input, .form-group select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid #D1D5DB;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+        }
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #134074;
+        }
+        /* Bahagian Tapisan */
+        .filter-section {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .filter-section select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 2px solid #D1D5DB;
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        /* Seksyen Dashboard / Jadual */
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--text-light);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        tr:hover {
+            background-color: #F8FAFC;
+        }
+        /* Butang Tindakan Kehadiran */
+        .btn-action {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 5px;
+            transition: opacity 0.2s;
+        }
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+        .btn-hadir {
+            background-color: var(--success-color);
+            color: var(--text-light);
+        }
+        .btn-ponteng {
+            background-color: var(--danger-color);
+            color: var(--text-light);
+        }
+        .btn-delete {
+            background-color: #E63946;
+            color: white;
+        }
+        /* Badge Statistik Individu */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .badge-hadir { background-color: #D1E7DD; color: var(--success-color); }
+        .badge-ponteng { background-color: #F8D7DA; color: var(--danger-color); }
+        .badge-total { background-color: #E2E3E5; color: #383D41; }
+        .badge-biro { background-color: #E0F2FE; color: #0369A1; }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #6B7280;
+            font-size: 0.9rem;
+            border-top: 1px solid #E5E7EB;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistem Rekod Kehadiran Pengawas</h1>
+        <p>SMK KAPIT • Disiplin, Amanah, Dedikasi</p>
+    </header>
+    <div class="container">
+        
+        <div class="intro-card">
+            <h2>Sistem Pengurusan Kehadiran Digital</h2>
+            <p>Selamat datang ke portal rasmi pengurusan data pengawas SMK Kapit. Sistem ini direka khas untuk memastikan rekod kehadiran tugas harian, perhimpunan, dan mesyuarat dikemas kini secara real-time. Kecekapan pengurusan membentuk kepimpinan yang berwibawa.</p>
+        </div>
+
+        <div class="form-section">
+            <h3 style="margin-bottom: 15px; color: var(--primary-color);">Daftar Pengawas Baru</h3>
+            <form id="attendanceForm" onsubmit="tambahPengawas(event)">
+                <div class="form-group">
+                    <input type="text" id="namaPengawas" placeholder="Masukkan Nama Penuh Pengawas" required>
+                    <input type="text" id="kelasPengawas" placeholder="Masukkan Kelas (cth: 5 STEM)" required>
+                    <select id="biroPengawas" required>
+                        <option value="" disabled selected>Pilih Biro</option>
+                        <option value="Disiplin">Biro Disiplin</option>
+                        <option value="Akademik">Biro Akademik</option>
+                        <option value="Kerja-Kerja Khas">Biro Kerja-Kerja Khas</option>
+                        <option value="4K">Biro 4K</option>
+                        <option value="Trafik">Biro Trafik</option>
+                        <option value="Kantin">Biro Kantin</option>
+                        <option value="Perhimpunan">Biro Perhimpunan</option>
+                        <option value="Pengawas Kanan">Pengawas Kanan</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Daftar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <div>
+                <label for="biroFilter"><strong>Paparan Mengikut Biro:</strong></label>
+                <select id="biroFilter" onchange="kemaskiniJadual()">
+                    <option value="Semua">Semua Biro</option>
+                    <option value="Disiplin">Biro Disiplin</option>
+                    <option value="Akademik">Biro Akademik</option>
+                    <option value="Kerja-Kerja Khas">Biro Kerja-Kerja Khas</option>
+                    <option value="4K">Biro 4K</option>
+                    <option value="Trafik">Biro Trafik</option>
+                    <option value="Kantin">Biro Kantin</option>
+                    <option value="Perhimpunan">Biro Perhimpunan</option>
+                    <option value="Pengawas Kanan">Pengawas Kanan</option>
+                </select>
+            </div>
+            <div>
+                <label for="bulanFilter"><strong>Pilih Bulan:</strong></label>
+                <select id="bulanFilter" onchange="kemaskiniJadual()">
+                    <option value="jun">Jun</option>
+                    <option value="julai">Julai</option>
+                    <option value="ogos">Ogos</option>
+                    <option value="september">September</option>
+                    <option value="oktober">Oktober</option>
+                    <option value="november">November</option>
+                    <option value="disember">Disember</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Pengawas</th>
+                        <th>Kelas</th>
+                        <th>Biro</th>
+                        <th>Tindakan (Sesi Hari Ini)</th>
+                        <th>Hadir</th>
+                        <th>Tidak Hadir</th>
+                        <th>Jumlah Sesi</th>
+                        <th>Tindakan Data</th>
+                    </tr>
+                </thead>
+                <tbody id="senaraiKehadiran">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="intro-card" style="border-left: 5px solid #2D6A4F;">
+            <h2>Jumlah Kehadiran Mengikut Biro (Bulan Semasa)</h2>
+            <p>Memaparkan rumusan total hari kehadiran bersemuka bagi setiap kategori biro yang berdaftar.</p>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="background-color: #2D6A4F;">Nama Biro / Kategori</th>
+                        <th style="background-color: #2D6A4F;">Total Hari Hadir Seluruh Ahli</th>
+                        <th style="background-color: #2D6A4F;">Total Hari Tidak Hadir Seluruh Ahli</th>
+                    </tr>
+                </thead>
+                <tbody id="senaraiStatistikBiro">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="intro-card" style="border-left: 5px solid var(--secondary-color);">
+            <h2>Kedudukan 5 Pengawas Terbaik Bulanan</h2>
+            <p>Senarai 5 slot teratas disusun secara automatik mengikut bulan yang dipilih di atas.</p>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="background-color: var(--text-dark);">Kedudukan</th>
+                        <th style="background-color: var(--text-dark);">Nama Pengawas</th>
+                        <th style="background-color: var(--text-dark);">Biro</th>
+                        <th style="background-color: var(--text-dark);">Jumlah Hadir</th>
+                        <th style="background-color: var(--text-dark);">Jumlah Tidak Hadir</th>
+                    </tr>
+                </thead>
+                <tbody id="senaraiKedudukan">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <footer>
+        &copy; 2026 Lembaga Pengawas SMK Kapit. Hak Cipta Terpelihara.
+    </footer>
+
+    <script>
+        // Data Awal Pengawas disesuaikan dengan struktur pecahan bulan (Jun - Disember)
+        let dataPengawas = [
+            { 
+                nama: "Mohamad Amirul", kelas: "5 STEM", biro: "Disiplin",
+                rekod: {
+                    jun: { hadir: 12, tidakHadir: 0 }, julai: { hadir: 0, tidakHadir: 0 }, ogos: { hadir: 0, tidakHadir: 0 },
+                    september: { hadir: 0, tidakHadir: 0 }, oktober: { hadir: 0, tidakHadir: 0 }, november: { hadir: 0, tidakHadir: 0 }, disember: { hadir: 0, tidakHadir: 0 }
+                }
+            },
+            { 
+                nama: "Jessica Ting", kelas: "5 Sastera", biro: "Akademik",
+                rekod: {
+                    jun: { hadir: 10, tidakHadir: 2 }, julai: { hadir: 0, tidakHadir: 0 }, ogos: { hadir: 0, tidakHadir: 0 },
+                    september: { hadir: 0, tidakHadir: 0 }, oktober: { hadir: 0, tidakHadir: 0 }, november: { hadir: 0, tidakHadir: 0 }, disember: { hadir: 0, tidakHadir: 0 }
+                }
+            },
+            { 
+                nama: "Arthur Anak Jayan", kelas: "4 Akaun", biro: "Disiplin",
+                rekod: {
+                    jun: { hadir: 11, tidakHadir: 1 }, julai: { hadir: 0, tidakHadir: 0 }, ogos: { hadir: 0, tidakHadir: 0 },
+                    september: { hadir: 0, tidakHadir: 0 }, oktober: { hadir: 0, tidakHadir: 0 }, november: { hadir: 0, tidakHadir: 0 }, disember: { hadir: 0, tidakHadir: 0 }
+                }
+            }
+        ];
+
+        // Senarai biro untuk rujukan statistik
+        const senaraiBiroWujud = [
+            "Disiplin", "Akademik", "Kerja-Kerja Khas", "4K", "Trafik", "Kantin", "Perhimpunan", "Pengawas Kanan"
+        ];
+
+        // Fungsi utama mengemas kini jadual paparan
+        function kemaskiniJadual() {
+            const tbody = document.getElementById("senaraiKehadiran");
+            const filterBiro = document.getElementById("biroFilter").value;
+            const bulanAktif = document.getElementById("bulanFilter").value;
+            tbody.innerHTML = ""; 
+
+            dataPengawas.forEach((pengawas, index) => {
+                if (filterBiro !== "Semua" && pengawas.biro !== filterBiro) {
+                    return;
+                }
+
+                const dataBulan = pengawas.rekod[bulanAktif];
+                const jumlahSesi = dataBulan.hadir + dataBulan.tidakHadir;
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${pengawas.nama}</strong></td>
+                    <td>${pengawas.kelas}</td>
+                    <td><span class="badge badge-biro">${pengawas.biro}</span></td>
+                    <td>
+                        <button class="btn-action btn-hadir" onclick="tandaKehadiran(${index}, 'hadir')">✓ Hadir</button>
+                        <button class="btn-action btn-ponteng" onclick="tandaKehadiran(${index}, 'tidakHadir')">✗ Tidak Hadir</button>
+                    </td>
+                    <td><span class="badge badge-hadir">${dataBulan.hadir} Hari</span></td>
+                    <td><span class="badge badge-ponteng">${dataBulan.tidakHadir} Hari</span></td>
+                    <td><span class="badge badge-total">${jumlahSesi} Sesi</span></td>
+                    <td>
+                        <button class="btn-action btn-delete" onclick="padamPengawas(${index})">🗑 Padam</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            kemaskiniStatistikBiro();
+            kemaskiniKedudukan();
+        }
+
+        // Fungsi memaparkan jumlah kehadiran bagi setiap biro
+        function kemaskiniStatistikBiro() {
+            const tbodyBiro = document.getElementById("senaraiStatistikBiro");
+            tbodyBiro.innerHTML = "";
+            const bulanAktif = document.getElementById("bulanFilter").value;
+
+            senaraiBiroWujud.forEach(biro => {
+                let totalHadir = 0;
+                let totalTidakHadir = 0;
+
+                dataPengawas.forEach(p => {
+                    if (p.biro === biro) {
+                        totalHadir += p.rekod[bulanAktif].hadir;
+                        totalTidakHadir += p.rekod[bulanAktif].tidakHadir;
+                    }
+                });
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>Biro ${biro}</strong></td>
+                    <td><span class="badge badge-hadir">${totalHadir} Hari Keseluruhan</span></td>
+                    <td><span class="badge badge-ponteng">${totalTidakHadir} Hari Keseluruhan</span></td>
+                `;
+                tbodyBiro.appendChild(tr);
+            });
+        }
+
+        // Fungsi susunan kedudukan terbaik dihadkan kepada 5 slot sahaja
+        function kemaskiniKedudukan() {
+            const tbodyKedudukan = document.getElementById("senaraiKedudukan");
+            tbodyKedudukan.innerHTML = "";
+            const bulanAktif = document.getElementById("bulanFilter").value;
+
+            let dataDisusun = [...dataPengawas];
+
+            dataDisusun.sort((a, b) => {
+                const dataA = a.rekod[bulanAktif];
+                const dataB = b.rekod[bulanAktif];
+                if (dataB.hadir !== dataA.hadir) {
+                    return dataB.hadir - dataA.hadir; 
+                }
+                return dataA.tidakHadir - dataB.tidakHadir;
+            });
+
+            // Hanya ambil maksimum 5 slot teratas
+            const limaTeratas = dataDisusun.slice(0, 5);
+
+            limaTeratas.forEach((pengawas, index) => {
+                const tr = document.createElement("tr");
+                const dataBulan = pengawas.rekod[bulanAktif];
+                let pingat = index + 1;
+                
+                if(index === 0) pingat = "🥇 1";
+                else if(index === 1) pingat = "🥈 2";
+                else if(index === 2) pingat = "🥉 3";
+
+                tr.innerHTML = `
+                    <td><strong>${pingat}</strong></td>
+                    <td><strong>${pengawas.nama}</strong> (${pengawas.kelas})</td>
+                    <td><span class="badge badge-biro">${pengawas.biro}</span></td>
+                    <td><span class="badge badge-hadir">${dataBulan.hadir} Hari</span></td>
+                    <td><span class="badge badge-ponteng">${dataBulan.tidakHadir} Hari</span></td>
+                `;
+                tbodyKedudukan.appendChild(tr);
+            });
+        }
+
+        // Fungsi menambah nilai kehadiran berasaskan bulan aktif
+        function tandaKehadiran(index, status) {
+            const bulanAktif = document.getElementById("bulanFilter").value;
+            if (status === 'hadir') {
+                dataPengawas[index].rekod[bulanAktif].hadir += 1;
+            } else if (status === 'tidakHadir') {
+                dataPengawas[index].rekod[bulanAktif].tidakHadir += 1;
+            }
+            kemaskiniJadual();
+        }
+
+        // Fungsi memadam data pengawas
+        function padamPengawas(index) {
+            if (confirm("Adakah anda pasti mahu memadam data pengawas ini?")) {
+                dataPengawas.splice(index, 1);
+                kemaskiniJadual();
+            }
+        }
+
+        // Fungsi mendaftar pengawas baru lengkap dengan struktur bulanan
+        function tambahPengawas(event) {
+            event.preventDefault();
+            
+            const namaInput = document.getElementById("namaPengawas");
+            const kelasInput = document.getElementById("kelasPengawas");
+            const biroInput = document.getElementById("biroPengawas");
+
+            dataPengawas.push({
+                nama: namaInput.value,
+                kelas: kelasInput.value,
+                biro: biroInput.value,
+                rekod: {
+                    jun: { hadir: 0, tidakHadir: 0 }, julai: { hadir: 0, tidakHadir: 0 }, ogos: { hadir: 0, tidakHadir: 0 },
+                    september: { hadir: 0, tidakHadir: 0 }, oktober: { hadir: 0, tidakHadir: 0 }, november: { hadir: 0, tidakHadir: 0 }, disember: { hadir: 0, tidakHadir: 0 }
+                }
+            });
+
+            namaInput.value = "";
+            kelasInput.value = "";
+            biroInput.value = "";
+            
+            kemaskiniJadual();
+        }
+
+        window.onload = kemaskiniJadual;
+    </script>
+</body>
+</html>
